@@ -47,12 +47,11 @@ public class AddPannel extends JPanel implements ActionListener {
 
         JLabel title = new JLabel("Add New Employee", JLabel.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 24));
-        title.setForeground(AppTheme.TEXT_DARK);
         add(title, BorderLayout.NORTH);
 
         formPanel = new JPanel(new GridLayout(8, 2, 10, 12));
         formPanel.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
-        AppTheme.stylePanel(formPanel);
+        formPanel.setBackground(Color.WHITE);
 
         JLabel nameLabel = new JLabel("Full name");
         AppTheme.styleLabel(nameLabel);
@@ -184,10 +183,10 @@ public class AddPannel extends JPanel implements ActionListener {
                         } else {
                             newEmp = new PartTimeEmployee(newId, name, age, department, position, F1, F2);
                         }
-                        SharedData.employees().addEmployee(newEmp);   // يتحقق ويحفظ في الملف
+                        SharedData.employees().addEmployee(newEmp);   
                     } catch (IllegalArgumentException | java.io.IOException ex) {
                         JOptionPane.showMessageDialog(this, ex.getMessage(), "Addition Failed", JOptionPane.ERROR_MESSAGE);
-                        return;                                        // مايكملش ويطلع "added successfully"
+                        return;                                       
                     }
 
 
