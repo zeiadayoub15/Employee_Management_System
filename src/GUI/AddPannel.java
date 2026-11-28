@@ -35,15 +35,11 @@ public class AddPannel extends JPanel implements ActionListener {
     private JLabel l2 ;
     private JTextField field1 ;
     private JTextField field2 ;
-    private Runnable onEmployeeAdded ;
 
     JPanel formPanel ;
-    public AddPannel(){
-        this(null);
-    }
+    
 
-    public AddPannel(Runnable onEmployeeAdded){
-        this.onEmployeeAdded = onEmployeeAdded;
+    public AddPannel(){
 
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
@@ -194,9 +190,6 @@ public class AddPannel extends JPanel implements ActionListener {
                         return;                                        // مايكملش ويطلع "added successfully"
                     }
 
-                    if (onEmployeeAdded != null) {
-                        onEmployeeAdded.run();
-                    }
 
                     JOptionPane.showMessageDialog(this, "Employee added successfully!");
                     name_field.setText("");

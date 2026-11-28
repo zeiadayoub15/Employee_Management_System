@@ -28,7 +28,7 @@ public class MainFrame extends JFrame {
         add(buildMenu(), BorderLayout.WEST);
 
         viewEmployeesPanel = new ViewEmployeesPanel();
-        addPanel = new AddPannel(() -> viewEmployeesPanel.refreshData());
+        addPanel = new AddPannel();
         departmentPanel = new DepartmentPanel(() -> {
             addPanel.refreshDepartments();
             viewEmployeesPanel.refreshData();
