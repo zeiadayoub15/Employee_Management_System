@@ -1,7 +1,8 @@
 package Entities;
 
-public final class Helpers {
-    // private constructor 3shan m7desh y3mel new object mnha w el methods fe helpers static(shared)
+public final class Helpers { // class final y3ny b3refsh a inherit meno
+    // private constructor 3shan m7desh y3mel new object mn helpers
+    // el methods static 3shan ast5demha 3la tol b esm el class mn 8er ma a3mel new object 
     private Helpers() { 
     }
 
@@ -10,8 +11,8 @@ public final class Helpers {
     if (value == null) {
         return false;
     }
-
-    if (value.trim().length() == 0) { //trim 3shan mykonsh fe space aw fadya aw fe space fe el awal&a5er
+         // msh fadya aw space 
+    if (value.trim().length() == 0) { // trim tshel el spaces awel w a5er & .length tshof 3dad el 7rof 
         return false;
     }
 

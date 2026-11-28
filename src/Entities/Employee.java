@@ -1,14 +1,15 @@
 package Entities;
-import java.io.Serializable; // bn7wel el object L bytes 3shan a5zen el file 3shan el data mtde3s
+// save file
+import java.io.Serializable; //interface bn7wel el object L bytes 3shan a5zen el file 3shan el data mtde3sh
 
 public abstract class Employee implements Serializable
 {
-
+    //encapsulation
     private int id;
     private String name;
     private int age;
-    private String department;
-    private String position;
+    private String department; // fe dep el IT
+    private String position; // backend eng fe dep el IT
 
     public Employee(int id, String name, int age, String department, String position)
     {
@@ -19,8 +20,8 @@ public abstract class Employee implements Serializable
         setPosition(position);
     }
 
-    //abstract 3shan kol employee 3ndo calSalary mo5talefa
-    public abstract double calculateSalary();
+    //abstract 3shan kol employee 3ndo calSalary mo5talefa 
+    public abstract double calculateSalary(); //polymorphism & abstraction
 
     //FullTime wla PartTime
     public abstract String getType();
@@ -41,7 +42,7 @@ public abstract class Employee implements Serializable
 
     public void setName(String name) {
         if (Helpers.isValidString(name)) {
-            this.name = name.trim();
+            this.name = name.trim(); //btshel el space fe el awel& a5er+btt2ked en user md5lsh space aw sadya
         }
     }
 
@@ -61,7 +62,7 @@ public abstract class Employee implements Serializable
 
     public void setDepartment(String department) {
         if (Helpers.isValidString(department)) {
-            this.department = department.trim();
+            this.department = department.trim();//btshel el space fe el awel& a5er+btt2ked en user md5lsh space aw sadya
         }
     }
 
@@ -74,7 +75,7 @@ public abstract class Employee implements Serializable
             this.position = position.trim();
         }
     }
-
+            // 3shan ytla3hom  gowa JComboBox fe el Gui
     @Override // toString fn gahza fe java btrga3 esm el class w makano fe el memory
     public String toString() { //override 3shan trga3 el id name .. 
         return id + " - " + name + " (" + getType() + ", " + department + ") salary = " + calculateSalary();

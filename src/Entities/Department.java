@@ -1,7 +1,6 @@
 package Entities;
 
-import java.io.Serializable;// interface save file
-
+import java.io.Serializable;// interface bn7wel el object L bytes 3shan a5zen el file 3shan el data mtde3sh
 public class Department implements Serializable
 {
     private int id;

@@ -2,21 +2,22 @@ package Backend;
 
 import Entities.Department;
 import Entities.Employee;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.IOException;// exception by7sal w e7na bnt3amel m3 el files -> fail 
+import java.util.List; // interface bn7ded en 3ndena list
+import java.util.ArrayList; //btnfez el list w t5zenha 
 
-/** Business logic for employee CRUD, search, filtering and ID generation. */
+
 public class EmployeeManager
 {
+        // final 3shan ykon sh8al 3la nfs el filehandel tol ma ana bsta5dem el object
     private final List<Employee> employees;
     private final List<Department> departments;
-    private final FileHandler fileHandler;
+    private final FileHandler fileHandler; // object byt3amel m3 el files
     private int nextId = 1;
-
+//2 constructors -> 1- m3ndesh aw msh me7tag list of employee 2- ysta5dem el list elle 3meltha l2w m7tagha
     public EmployeeManager(List<Department> departments, FileHandler fileHandler)
     {
-        this(departments, fileHandler, new ArrayList<Employee>());
+        this(departments, fileHandler, new ArrayList<Employee>()); // list mn el employee fadya
     }
 
     public EmployeeManager(List<Department> departments, FileHandler fileHandler, List<Employee> sharedEmployees)
@@ -27,10 +28,16 @@ public class EmployeeManager
         this.fileHandler = fileHandler;
         this.employees = sharedEmployees;
     }
-
+        // synchronized tmna3 tnfez el method l2w 3ndy aktar mn thread 3la nfs el object
     public synchronized void loadEmployees(List<Employee> loaded)
     {
-        List<Employee> source = loaded == employees ? new ArrayList<Employee>(loaded) : loaded;
+        List<Employee> source;
+
+        if (loaded == employees) {
+             source = new ArrayList<Employee>(loaded); }  
+             else {
+                source = loaded; }
+
         employees.clear();
 
         if (source != null)

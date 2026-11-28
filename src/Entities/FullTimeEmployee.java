@@ -13,7 +13,7 @@ public class FullTimeEmployee extends Employee {
     }
 
     //Salary = Basic Salary + Bonus
-    @Override
+    @Override 
     public double calculateSalary() {
         return basicSalary + bonus;
     }
