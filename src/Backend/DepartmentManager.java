@@ -50,53 +50,7 @@ public class DepartmentManager
             departments.remove(d); throw ex;
         }
     }
-    public synchronized void updateDepartment(int originalId, Department updated) throws IOException
-    {
-        Validator.validateDepartment(updated);
-        int index = indexOf(originalId);
-        if (index < 0)
-            throw new IllegalArgumentException("Department " + originalId + " was not found.");
-
-        ensureUnique(updated.getId(), updated.getName(), originalId);
-        Department previous = departments.set(index, updated);
-
-        try {
-            // Keep employee department assignments consistent if the department is renamed.
-            if (!previous.getName().equals(updated.getName()))
-            {
-                for (Employee e : employees)
-                    if (e.getDepartment().equalsIgnoreCase(previous.getName()))
-                        e.setDepartment(updated.getName());
-            }
-            persist();
-
-        } catch (IOException ex) {
-            departments.set(index, previous);
-            for (Employee e : employees)
-                if (e.getDepartment().equalsIgnoreCase(updated.getName()))
-                    e.setDepartment(previous.getName());
-            throw ex;
-        }
-    }
-    public synchronized void deleteDepartment(int id) throws IOException
-    {
-        int index = indexOf(id);
-        if (index < 0)
-            throw new IllegalArgumentException("Department " + id + " was not found.");
-
-        Department d = departments.get(index);
-
-        for (Employee e : employees)
-            if (e.getDepartment().equalsIgnoreCase(d.getName()))
-                throw new IllegalArgumentException("Cannot delete a department that still has employees assigned to it.");
-
-        departments.remove(index);
-        try {
-            persist();
-        } catch (IOException ex) {
-            departments.add(index, d); throw ex;
-        }
-    }
+    
 
     public synchronized List<Department> getAllDepartments()
     {
