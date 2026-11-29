@@ -7,7 +7,7 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Persists the real Employee subclass objects and departments in one serialized file. */
+// Persists the real Employee subclass objects and departments in one serialized file
 public class FileHandler
 {
     private final Path dataFile;
@@ -52,7 +52,7 @@ public class FileHandler
         }
     }
 
-    /** A missing file means first launch and returns empty collections. */
+    // A missing file means first launch and returns empty collections
     public synchronized Snapshot load() throws IOException
     {
         if (!Files.exists(dataFile))
@@ -72,7 +72,7 @@ public class FileHandler
         }
     }
 
-    /** Writes to a temporary file first, then replaces the previous data file. */
+    // Writes to a temporary file first, then replaces the previous data file
     public synchronized void save(List<Employee> employees, List<Department> departments) throws IOException
     {
         Path parent = dataFile.toAbsolutePath().getParent();
@@ -94,8 +94,4 @@ public class FileHandler
         }
     }
 
-    public String getFilePath()
-    {
-        return dataFile.toString();
-    }
 }

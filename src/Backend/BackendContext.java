@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Creates the shared backend services and loads persistent data once at startup. */
+// Creates the shared backend services and loads persistent data once at startup
 public class BackendContext
 {
     private final FileHandler fileHandler;

@@ -38,8 +38,4 @@ public class SharedData {
         return departments().getAllDepartments();
     }
 
-    public static Employee findEmployeeById(int id) {
-        return employees().findEmployeeById(id);
-    }
-
 }
