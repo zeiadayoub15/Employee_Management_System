@@ -1,6 +1,6 @@
 package Entities;
 // save file
-import java.io.Serializable; //interface bn7wel el object L bytes 3shan a5zen el file 3shan el data mtde3sh
+import java.io.Serializable; //interface btsma7 b t7wel el object L bytes lakem el t7wel by7sal fe filehandler
 
 public abstract class Employee implements Serializable
 {
@@ -76,7 +76,7 @@ public abstract class Employee implements Serializable
         }
     }
             // 3shan ytla3hom  gowa JComboBox fe el Gui
-    @Override // toString fn gahza fe java btrga3 esm el class w makano fe el memory
+    @Override // toString fn gahza fe java btrga3 esm el class w el hash code
     public String toString() { //override 3shan trga3 el id name .. 
         return id + " - " + name + " (" + getType() + ", " + department + ") salary = " + calculateSalary();
     }
