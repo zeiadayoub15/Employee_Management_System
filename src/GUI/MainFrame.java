@@ -29,10 +29,7 @@ public class MainFrame extends JFrame {
 
         viewEmployeesPanel = new ViewEmployeesPanel();
         addPanel = new AddPannel();
-        departmentPanel = new DepartmentPanel(() -> {
-            addPanel.refreshDepartments();
-            viewEmployeesPanel.refreshData();
-        });
+        departmentPanel = new DepartmentPanel();
 
         contentPanel.setBackground(AppTheme.BG_MAIN);
         contentPanel.add(buildHomePanel(), HOME);
