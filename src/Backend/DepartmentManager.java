@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Business logic for department CRUD and referential integrity. */
+// Business logic for department CRUD and referential integrity
 public class DepartmentManager
 {
     private final List<Department> departments;
@@ -18,7 +18,7 @@ public class DepartmentManager
         this(employees, fileHandler, new ArrayList<Department>());
     }
 
-    /** Uses a department list shared with EmployeeManager so both always see the same departments. */
+    // Uses a department list shared with EmployeeManager so both always see the same departments
     public DepartmentManager(List<Employee> employees, FileHandler fileHandler, List<Department> sharedDepartments)
     {
         if (employees == null || fileHandler == null || sharedDepartments == null)
@@ -51,34 +51,9 @@ public class DepartmentManager
         }
     }
     
-
     public synchronized List<Department> getAllDepartments()
     {
         return new ArrayList<Department>(departments);
-    }
-
-    public synchronized Department findDepartmentById(int id)
-    {
-        int i=indexOf(id);
-        return i < 0 ? null : departments.get(i);
-    }
-
-    public synchronized Department findDepartmentByName(String name)
-    {
-        if (name == null)
-            return null;
-        for (Department d : departments)
-            if (d.getName().equalsIgnoreCase(name.trim()))
-                return d;
-        return null;
-    }
-
-    private int indexOf(int id)
-    {
-        for (int i=0;i<departments.size();i++)
-            if (departments.get(i).getId()==id)
-                return i;
-        return -1;
     }
 
     private void ensureUnique(int id, String name, int allowedExistingId)
