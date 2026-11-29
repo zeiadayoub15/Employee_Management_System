@@ -7,28 +7,12 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// Persists the real Employee subclass objects and departments in one serialized file
+// Saves and loads employees + departments in one serialized file 
 public class FileHandler
 {
-    private final Path dataFile;
+    private final Path dataFile = Paths.get("data", "ems-data.ser");
 
-    public FileHandler()
-    {
-        this(Paths.get("data", "ems-data.ser"));
-    }
-
-    public FileHandler(String filePath)
-    {
-        this(Paths.get(filePath));
-    }
-
-    public FileHandler(Path filePath)
-    {
-        if (filePath == null)
-            throw new IllegalArgumentException("Data file path cannot be null.");
-        this.dataFile = filePath;
-    }
-
+    // Wraps both lists so they are written to / read from the file together
     public static final class Snapshot implements Serializable
     {
         private static final long serialVersionUID = 1L;
@@ -37,32 +21,29 @@ public class FileHandler
 
         public Snapshot(List<Employee> employees, List<Department> departments)
         {
-            this.employees = employees == null ? new ArrayList<Employee>() : new ArrayList<Employee>(employees);
-            this.departments = departments == null ? new ArrayList<Department>() : new ArrayList<Department>(departments);
+            this.employees = new ArrayList<Employee>(employees);
+            this.departments = new ArrayList<Department>(departments);
         }
 
         public List<Employee> getEmployees()
         {
-            return new ArrayList<Employee>(employees);
+            return employees;
         }
 
         public List<Department> getDepartments()
         {
-            return new ArrayList<Department>(departments);
+            return departments;
         }
     }
 
-    // A missing file means first launch and returns empty collections
+    // A missing file means first launch, so we return empty lists
     public synchronized Snapshot load() throws IOException
     {
         if (!Files.exists(dataFile))
-            return new Snapshot(null, null);
+            return new Snapshot(new ArrayList<Employee>(), new ArrayList<Department>());
         try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(Files.newInputStream(dataFile))))
         {
-            Object object = in.readObject();
-            if (!(object instanceof Snapshot))
-                throw new IOException("Data file has an unsupported format.");
-            return (Snapshot) object;
+            return (Snapshot) in.readObject();
         }
         catch (ClassNotFoundException ex) {
             throw new IOException("A saved class could not be loaded. Check that model classes have not been renamed.", ex);
@@ -72,26 +53,15 @@ public class FileHandler
         }
     }
 
-    // Writes to a temporary file first, then replaces the previous data file
+    // Writes to a temporary file first, then replaces the old file (so a crash can't corrupt the data)
     public synchronized void save(List<Employee> employees, List<Department> departments) throws IOException
     {
-        Path parent = dataFile.toAbsolutePath().getParent();
-
-        if (parent != null)
-            Files.createDirectories(parent);
-
-        Path temp = dataFile.resolveSibling(dataFile.getFileName().toString() + ".tmp");
-        Snapshot snapshot = new Snapshot(employees, departments);
-        try (ObjectOutputStream out = new ObjectOutputStream(new BufferedOutputStream(Files.newOutputStream(temp)))) {
-            out.writeObject(snapshot);
-            out.flush();
-        }try {
-            Files.move(temp, dataFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-        } catch (AtomicMoveNotSupportedException ex) {
-            Files.move(temp, dataFile, StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            Files.deleteIfExists(temp);
+        Files.createDirectories(dataFile.getParent());
+        Path temp = dataFile.resolveSibling("ems-data.ser.tmp");
+        try (ObjectOutputStream out = new ObjectOutputStream(new BufferedOutputStream(Files.newOutputStream(temp))))
+        {
+            out.writeObject(new Snapshot(employees, departments));
         }
+        Files.move(temp, dataFile, StandardCopyOption.REPLACE_EXISTING);
     }
-
 }
