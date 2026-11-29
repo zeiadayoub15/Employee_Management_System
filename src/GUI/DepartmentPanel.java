@@ -30,7 +30,6 @@ public class DepartmentPanel extends JPanel implements ActionListener {
     private final JButton addButton ;
     private final String[] depStringsBasics = {"IT", "Human Resources", "Finance", "Marketing", "Sales"};
     private final ArrayList<String> depStrings = new ArrayList<>(Arrays.asList(depStringsBasics));
-    private final Runnable onDepartmentAdded ;
     private final DefaultTableModel tableModel ;
 
     public ArrayList<String> getDepartments() {
@@ -41,13 +40,7 @@ public class DepartmentPanel extends JPanel implements ActionListener {
         return depStrings;
     }
 
-    public DepartmentPanel()
-    {
-        this(null);
-    }
-
-    public DepartmentPanel(Runnable onDepartmentAdded){
-        this.onDepartmentAdded = onDepartmentAdded ;
+    public DepartmentPanel(){
 
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
@@ -150,10 +143,6 @@ public class DepartmentPanel extends JPanel implements ActionListener {
                 }
 
                 refreshTable();
-
-                if (onDepartmentAdded != null) {
-                    onDepartmentAdded.run();
-                }
 
                 JOptionPane.showMessageDialog(this, "Department added successfully!");
                 id_Field.setText("");
