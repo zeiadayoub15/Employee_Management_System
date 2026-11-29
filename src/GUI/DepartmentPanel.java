@@ -94,12 +94,10 @@ public class DepartmentPanel extends JPanel implements ActionListener {
             public boolean isCellEditable(int row, int column) { return false; }
         };
         JTable departmentsTable = new JTable(tableModel);
-        departmentsTable.getTableHeader().setReorderingAllowed(false);
         JScrollPane scrollPane = new JScrollPane(departmentsTable);
         AppTheme.styleTable(departmentsTable, scrollPane);
 
         JPanel centerPanel = new JPanel(new BorderLayout(0, 15));
-        centerPanel.setOpaque(false);
         centerPanel.add(topPanel, BorderLayout.NORTH);
         centerPanel.add(scrollPane, BorderLayout.CENTER);
         add(centerPanel, BorderLayout.CENTER);
