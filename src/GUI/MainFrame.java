@@ -87,15 +87,6 @@ public class MainFrame extends JFrame {
         return p;
     }
 
-    private JPanel placeholder(String text) {
-        JPanel p = new JPanel(new GridBagLayout());
-        p.setBackground(AppTheme.BG_MAIN);
-        JLabel label = new JLabel(text);
-        AppTheme.styleLabel(label);
-        p.add(label);
-        return p;
-    }
-
     public void showCard(String name) {
         if (VIEW.equals(name)) {
             viewEmployeesPanel.refreshData();
